@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davide Caramiello | Portfolio & Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .project-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .tech-badge {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            overflow: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            margin: auto;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close-modal:hover {
+            color: #06b6d4;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            z-index: 1001;
+        }
+
+        .modal-nav:hover {
+            color: #06b6d4;
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .thumbnail-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1002;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            border-color: #06b6d4;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="gradient-bg text-white py-20 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10">
+
+            <!-- Immagine a sinistra -->
+            <img src="assets/profilo.jpeg" alt="Davide Caramiello"
+                class="w-48 h-48 rounded-full border-4 border-cyan-500 shadow-xl">
+
+            <!-- Contenuto centrato -->
+            <div class="flex-1 text-center md:text-center">
+                <h1 class="text-4xl md:text-6xl font-bold">Davide Caramiello</h1>
+                <p class="text-xl text-cyan-400 mt-2 font-medium">Full Stack Developer & Automation Specialist</p>
+
+                <!-- Testo espanso -->
+                <div class="mt-6 text-slate-300 text-base leading-relaxed space-y-4 text-left w-full">
+                    <p>
+                        Mi presento: sono un <span class="font-semibold text-white">Full Stack Developer</span>, con una
+                        solida base nel
+                        design grafico e una forte specializzazione nello sviluppo web e
+                        nell'automazione dei processi aziendali.
+                    </p>
+
+                    <p>
+                        La mia filosofia professionale si basa sull'unione tra competenze tecniche
+                        avanzate e una profonda attenzione all'esperienza utente. Questo approccio mi
+                        permette di creare soluzioni non solo funzionali, ma
+                        <span class="text-white font-medium">scalabili, intuitive e ad alto impatto operativo</span>.
+                    </p>
+
+                    <p>
+                        Nel corso della mia carriera ho realizzato numerosi progetti di successo:
+                        siti web SEO-oriented che garantiscono visibilità organica, workflow
+                        automatizzati tramite API REST e integrazioni avanzate con piattaforme come
+                        <span class="text-white">Airtable, Notion e Zendesk</span>.
+                    </p>
+
+                    <p>
+                        Sono in grado di gestire progetti end-to-end, dalla progettazione iniziale
+                        fino al deployment e alla manutenzione, collaborando efficacemente in team
+                        agili e affrontando problemi tecnici complessi con
+                        <span class="text-white font-medium">autonomia, metodo e precisione</span>.
+                    </p>
+                </div>
+
+                <!-- Pulsanti centrati -->
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+
+                    <a href="assets/Curriculum Vitae di Caramiello Davide.pdf" target="_blank"
+                        class="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-3 rounded-lg font-bold transition flex items-center">
+                        <i class="fas fa-file-pdf mr-2"></i> Scarica CV
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/davide-caramiello-80158a145/"
+                        class="bg-blue-600/80 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold transition flex items-center">
+                        <i class="fab fa-linkedin mr-2"></i> LinkedIn
+                    </a>
+
+                    <a href="mailto:davidecaramiello91@gmail.com" target="_blank"
+                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-bold transition flex items-center">
+                        <i class="fas fa-envelope mr-2"></i> Email
+                    </a>
+
+                    <a href="https://wa.me/393292329771" target="_blank"
+                        class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold transition flex items-center">
+                        <i class="fab fa-whatsapp mr-2"></i> Contattami
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold border-b-4 border-cyan-500 inline-block mb-10">Competenze Tecniche</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <i class="fas fa-code text-cyan-500 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Development</h3>
+                <p class="text-slate-600">Java SE 11 (OOP, JDBC), PHP (Laravel), JavaScript (ES6+), HTML5/CSS3.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <i class="fas fa-robot text-cyan-500 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Automation & AI</h3>
+                <p class="text-slate-600">n8n (Workflow avanzati), API REST, AI Agent, Supabase, Airtable.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <i class="fas fa-paint-brush text-cyan-500 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Design & UX</h3>
+                <p class="text-slate-600">Adobe Creative Suite (Ps, Ai), UI Design, WordPress & Elementor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-slate-100" id="progetti">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4">Portfolio Progetti & Automazioni</h2>
+            <p class="text-slate-600 mb-10 italic">Clicca su ogni progetto per visualizzare gli screenshot e i dettagli
+                tecnici.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Progetto 1: Fitness App -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project1')">
+                    <div class="relative">
+                        <img src="assets/registrazione.jpg" alt="Fitness Dashboard" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-images mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-yellow-500 text-slate-900 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-hammer mr-1"></i> Work in Progress
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange-600 uppercase">Full Stack</span>
+                        <h3 class="text-xl font-bold mt-2">AI Personal Training App</h3>
+                        <p class="text-slate-600 mt-2 text-sm">Dashboard che elabora schede fitness personalizzate. Il
+                            frontend comunica con flussi n8n per la logica di allenamento e salvataggio dati.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">Angular</span>
+                            <span class="tech-badge">Ai Agents</span>
+                            <span class="tech-badge">Cloudflared</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progetto 2: SEO Automation -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project2')">
+                    <div class="relative">
+                        <img src="assets/socialmedia.png" alt="SEO Flow" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-images mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-yellow-500 text-slate-900 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-hammer mr-1"></i> Work in Progress
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-blue-600 uppercase">Marketing</span>
+                        <h3 class="text-xl font-bold mt-2">Social Media Campaign Automation System</h3>
+                        <p class="text-slate-600 mt-2 text-sm">Un sistema intelligente che trasforma una semplice
+                            richiesta in una campagna social completa, pronta per essere pubblicata o consegnata al
+                            cliente.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">Ai Agent</span>
+                            <span class="tech-badge">LLM</span>
+                            <span class="tech-badge">AI Writing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progetto 3: LinkedIn Scraper -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project3')">
+                    <div class="relative">
+                        <img src="assets/w5 extraextra.jpg" alt="LinkedIn Scraper" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-images mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-check mr-1"></i> Completed
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-cyan-600 uppercase">AI & Lead Gen</span>
+                        <h3 class="text-xl font-bold mt-2">LinkedIn Scraper & AI Scoring</h3>
+                        <p class="text-slate-600 mt-2 text-sm">Ricerca automatizzata di lead tramite Google Search API e
+                            PhantomBuster. Un agente AI valuta il profilo con uno score (0-5) e popola Airtable.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">PhantomBuster</span>
+                            <span class="tech-badge">AI Agents</span>
+                            <span class="tech-badge">Airtable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progetto 4: Multi-Agent -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project4')">
+                    <div class="relative">
+                        <img src="assets/w11 extra.jpg" alt="Multi-Agent System" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-images mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-check mr-1"></i> Completed
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-purple-600 uppercase">AI Agency</span>
+                        <h3 class="text-xl font-bold mt-2">Sistema Multi-Agente Editoriale</h3>
+                        <p class="text-slate-600 mt-2 text-sm">Architettura complessa dove agenti AI collaborano per
+                            creare piani editoriali su Notion e schedulare eventi su Google Calendar.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">AI Agents</span>
+                            <span class="tech-badge">G-sheet</span>
+                            <span class="tech-badge">Notion</span>
+                            <span class="tech-badge">G-Calendar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progetto 5: Customer Support -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project5')">
+                    <div class="relative">
+                        <img src="assets/w9 normal.jpg" alt="Customer Support" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-images mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-check mr-1"></i> Completed
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-green-600 uppercase">Support Automation</span>
+                        <h3 class="text-xl font-bold mt-2">Chatbot Q&A con Airtable e Zendesk</h3>
+                        <p class="text-slate-600 mt-2 text-sm">
+                            Chatbot AI che risponde alle domande degli utenti e registra tutte le interazioni in un
+                            database. Se non trova una risposta, apre automaticamente un ticket su Zendesk.
+                            Include una dashboard HTML con statistiche e un report delle criticità generato in Google
+                            Docs.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">AI Agents</span>
+                            <span class="tech-badge">Zendesk</span>
+                            <span class="tech-badge">Airtable</span>
+                            <span class="tech-badge">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progetto 6: Video AI -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md project-card"
+                    onclick="openModal('project6')">
+                    <div class="relative">
+                        <img src="assets/spot.jpg" alt="Customer Support" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/60 text-white px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-video mr-1"></i> Clicca per dettagli
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-check mr-1"></i> Completed
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-red-600 uppercase">Spot Pubblicitario</span>
+                        <h3 class="text-xl font-bold mt-2">Video AI</h3>
+                        <p class="text-slate-600 mt-2 text-sm">Creazione di uno spot pubblicitario attraverso l'utilizzo di
+                            strumenti AI avanzati per video generation, editing e voice-over professionale.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="tech-badge">Capcut</span>
+                            <span class="tech-badge">Kling Ai</span>
+                            <span class="tech-badge">Flow Ai</span>
+                            <span class="tech-badge">ElevenLab</span>
+                            <span class="tech-badge">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals per ogni progetto -->
+
+    <!-- Modal Project 1: Fitness App -->
+    <div id="modal-project1" class="modal">
+        <span class="close-modal" onclick="closeModal('project1')">&times;</span>
+        <div class="modal-content">
+            <span class="modal-nav modal-prev" onclick="changeSlide('project1', -1)">&#10094;</span>
+            <img id="modal-img-project1" class="modal-image" src="assets/registrazione.jpg" alt="Screenshot">
+            <span class="modal-nav modal-next" onclick="changeSlide('project1', 1)">&#10095;</span>
+            <div class="thumbnail-container" id="thumbnails-project1"></div>
+        </div>
+    </div>
+
+    <!-- Modal Project 2: SEO Automation -->
+    <div id="modal-project2" class="modal">
+        <span class="close-modal" onclick="closeModal('project2')">&times;</span>
+        <div class="modal-content">
+            <span class="modal-nav modal-prev" onclick="changeSlide('project2', -1)">&#10094;</span>
+            <img id="modal-img-project2" class="modal-image" src="assets/socialmedia.png" alt="Screenshot">
+            <span class="modal-nav modal-next" onclick="changeSlide('project2', 1)">&#10095;</span>
+            <div class="thumbnail-container" id="thumbnails-project2"></div>
+        </div>
+    </div>
+
+    <!-- Modal Project 3: LinkedIn Scraper -->
+    <div id="modal-project3" class="modal">
+        <span class="close-modal" onclick="closeModal('project3')">&times;</span>
+        <div class="modal-content">
+            <span class="modal-nav modal-prev" onclick="changeSlide('project3', -1)">&#10094;</span>
+            <img id="modal-img-project3" class="modal-image" src="assets/w5 extraextra.jpg" alt="Screenshot">
+            <span class="modal-nav modal-next" onclick="changeSlide('project3', 1)">&#10095;</span>
+            <div class="thumbnail-container" id="thumbnails-project3"></div>
+        </div>
+    </div>
+
+    <!-- Modal Project 4: Multi-Agent -->
+    <div id="modal-project4" class="modal">
+        <span class="close-modal" onclick="closeModal('project4')">&times;</span>
+        <div class="modal-content">
+            <span class="modal-nav modal-prev" onclick="changeSlide('project4', -1)">&#10094;</span>
+            <img id="modal-img-project4" class="modal-image" src="assets/w11 extra.jpg" alt="Screenshot">
+            <span class="modal-nav modal-next" onclick="changeSlide('project4', 1)">&#10095;</span>
+            <div class="thumbnail-container" id="thumbnails-project4"></div>
+        </div>
+    </div>
+
+    <!-- Modal Project 5: Customer Support -->
+    <div id="modal-project5" class="modal">
+        <span class="close-modal" onclick="closeModal('project5')">&times;</span>
+        <div class="modal-content">
+            <span class="modal-nav modal-prev" onclick="changeSlide('project5', -1)">&#10094;</span>
+            <img id="modal-img-project5" class="modal-image" src="assets/w9 normal.jpg" alt="Screenshot">
+            <span class="modal-nav modal-next" onclick="changeSlide('project5', 1)">&#10095;</span>
+            <div class="thumbnail-container" id="thumbnails-project5"></div>
+        </div>
+    </div>
+
+    <!-- Modal Project 6: Video AI -->
+    <div id="modal-project6" class="modal">
+        <span class="close-modal" onclick="closeModal('project6')">&times;</span>
+        <div class="modal-content">
+            <video id="modal-video-project6" class="modal-image" controls autoplay>
+                <source src="assets/Spot.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <footer class="py-12 text-center text-slate-500 text-sm">
+        <p>© 2026 Davide Caramiello - Sviluppato con passione e automazione.</p>
+    </footer>
+
+    <script>
+        // Database degli screenshot per ogni progetto
+        const projectImages = {
+            'project1': [
+                { src: 'assets/registrazione.jpg', alt: 'Fitness App - Dashboard' },
+                { src: 'assets/verificaotp.jpg', alt: 'Fitness App - User Profile' },
+                { src: 'assets/schedapersonalizzata.jpg', alt: 'Fitness App - Workout' },
+                { src: 'assets/aggiornascheda.jpg', alt: 'Fitness App - Update Workout' }
+            ],
+            'project2': [
+                { src: 'assets/socialmedia.png', alt: 'SEO - Content Pipeline' }
+            ],
+            'project3': [
+                { src: 'assets/w5 normal.jpg', alt: 'LinkedIn Scraper - Dashboard' },
+                { src: 'assets/w5 extra.jpg', alt: 'LinkedIn Scraper - AI Scoring' },
+                { src: 'assets/w5 extraextra.jpg', alt: 'LinkedIn Scraper - Airtable Integration' }
+            ],
+            'project4': [
+                { src: 'assets/w11 extra.jpg', alt: 'Multi-Agent - Architecture' }
+            ],
+            'project5': [
+                { src: 'assets/w9 normal.jpg', alt: 'Customer Support - Form Capture' },
+                { src: 'assets/w9 extra.jpg', alt: 'Customer Support - AI Analysis' },
+                { src: 'assets/w9 extraextra.jpg', alt: 'Customer Support - Zendesk Tickets' }
+            ]
+        };
+
+        let currentSlide = {};
+
+        // Inizializza gli indici delle slide
+        Object.keys(projectImages).forEach(projectId => {
+            currentSlide[projectId] = 0;
+        });
+
+        function openModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            modal.classList.add('active');
+            showSlide(projectId, 0);
+            createThumbnails(projectId);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeSlide(projectId, direction) {
+            const images = projectImages[projectId];
+            currentSlide[projectId] += direction;
+
+            if (currentSlide[projectId] >= images.length) {
+                currentSlide[projectId] = 0;
+            }
+            if (currentSlide[projectId] < 0) {
+                currentSlide[projectId] = images.length - 1;
+            }
+
+            showSlide(projectId, currentSlide[projectId]);
+        }
+
+        function showSlide(projectId, index) {
+            const images = projectImages[projectId];
+            const img = document.getElementById('modal-img-' + projectId);
+            img.src = images[index].src;
+            img.alt = images[index].alt;
+            currentSlide[projectId] = index;
+
+            // Update thumbnails
+            updateThumbnails(projectId);
+        }
+
+        function createThumbnails(projectId) {
+            const container = document.getElementById('thumbnails-' + projectId);
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const images = projectImages[projectId];
+
+            // Mostra thumbnails solo se ci sono più di 1 immagine
+            if (images.length > 1) {
+                images.forEach((image, index) => {
+                    const thumb = document.createElement('img');
+                    thumb.src = image.src;
+                    thumb.className = 'thumbnail';
+                    thumb.onclick = () => showSlide(projectId, index);
+                    container.appendChild(thumb);
+                });
+
+                updateThumbnails(projectId);
+            }
+        }
+
+        function updateThumbnails(projectId) {
+            const container = document.getElementById('thumbnails-' + projectId);
+            if (!container) return;
+
+            const thumbs = container.getElementsByClassName('thumbnail');
+
+            Array.from(thumbs).forEach((thumb, index) => {
+                if (index === currentSlide[projectId]) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+
+        // Chiudi modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                Object.keys(projectImages).forEach(projectId => {
+                    closeModal(projectId);
+                });
+            }
+        });
+
+        // Navigazione con frecce
+        document.addEventListener('keydown', (e) => {
+            Object.keys(projectImages).forEach(projectId => {
+                const modal = document.getElementById('modal-' + projectId);
+                if (modal && modal.classList.contains('active')) {
+                    if (e.key === 'ArrowLeft') {
+                        changeSlide(projectId, -1);
+                    } else if (e.key === 'ArrowRight') {
+                        changeSlide(projectId, 1);
+                    }
+                }
+            });
+        });
+
+        // Chiudi modal cliccando fuori dall'immagine
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    const projectId = modal.id.replace('modal-', '');
+                    closeModal(projectId);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
